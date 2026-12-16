@@ -26,7 +26,7 @@ function cover() {
   return [
     center("INSTITUTO POLITÉCNICO NACIONAL", { size: 32, bold: true, after: 80 }),
     center("Unidad Profesional Interdisciplinaria de Ingeniería y Ciencias Sociales y Administrativas (UPIICSA)", { size: 22, after: 400 }),
-    center("Virología y Criptografía · Grupo ", { size: 26, after: 600 }),
+    center("Virología y Criptografía", { size: 26, after: 600 }),
     new Paragraph({
       alignment: AlignmentType.CENTER, spacing: { after: 300 },
       children: [new ImageRun({ type: "png", data: fs.readFileSync(logo), transformation: { width: 150, height: 150 } })],
@@ -63,7 +63,7 @@ for (const file of CHAPTERS) {
 const doc = new Document({
   creator: "SignalTrace",
   title: "SignalTrace — Documentación del sistema",
-  description: "Sistema de rastreo de señales con telemetría cifrada (Virología y Criptografía, )",
+  description: "Sistema de rastreo de señales con telemetría cifrada (Virología y Criptografía)",
   features: { updateFields: true },
   styles: {
     default: { document: { run: { font: L.FONT, size: 21 } } },
@@ -87,7 +87,7 @@ const doc = new Document({
       properties: { page: { size: { width: 12240, height: 15840 }, margin: { top: 1440, right: 1440, bottom: 1440, left: 1440 } } },
       headers: {
         default: new Header({ children: [new Paragraph({ alignment: AlignmentType.RIGHT,
-          children: [new TextRun({ text: "SignalTrace · Virología y Criptografía · ", size: 16, color: "777777" })] })] }),
+          children: [new TextRun({ text: "SignalTrace · Virología y Criptografía", size: 16, color: "777777" })] })] }),
       },
       footers: {
         default: new Footer({ children: [new Paragraph({ alignment: AlignmentType.CENTER,

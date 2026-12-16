@@ -1,6 +1,6 @@
 # SignalTrace — rastreo de señales con telemetría cifrada
 
-Proyecto del 2.º parcial de **Virología y Criptografía (, UPIICSA-IPN)**. Es un sistema cliente-servidor:
+Proyecto del 2.º parcial de **Virología y Criptografía (UPIICSA-IPN)**. Es un sistema cliente-servidor:
 
 - Teléfonos y navegadores (web/PWA, app Android, simulador) envían la telemetría de su **banco de sensores**: movimiento, orientación, entorno (luz, presión, etc.), batería, red y señal. El usuario elige qué sensores expone. No se recolecta la ubicación.
 - Cada paquete se cifra con un **algoritmo inventado, Yael Crypto March1 (YCM1)**, y después con **AES-256-GCM** (o ChaCha20-Poly1305).
@@ -163,7 +163,19 @@ node reference/verify.mjs
 python3 reference/gen_vectors.py   # regenera test-vectors.json (Python cryptography / OpenSSL)
 ```
 
-## Límites honestos
+## Despliegue
+
+Consulta [`deploy/DEPLOY.md`](deploy/DEPLOY.md): imagen Docker, volumen en `/app/data` y uso detrás de Cloudflare Tunnel. La plantilla de variables es `deploy/.env.example`.
+
+## Documentación (Word de la entrega)
+
+Los capítulos en Markdown de [`docs/`](docs/README.md) son la fuente del documento `Documentacion_Sistema_SignalTrace.docx`, que no se guarda en el repositorio. Se genera con:
+
+```bash
+cd docs && npm ci && node word/generar_documento.js Documentacion_Sistema_SignalTrace.docx
+```
+
+## Límites
 
 - Yael Crypto March1 es un cifrador **académico**: es afín sobre Z₂₅₆, así que un ataque de texto claro conocido lo rompe. Por eso siempre va dentro de AES-GCM. El laboratorio demuestra el ataque.
 - La primera conexión es de confianza en el primer uso (TOFU). Por eso la huella se compara fuera de banda, o llega dentro del QR que muestra el dashboard autenticado.

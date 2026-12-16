@@ -47,7 +47,7 @@ add(
   center("Examen 2do parcial", 24, { after: 1000 }),
   field("Alumno(a)", "______________________________"),
   field("Materia", "Virología y Criptografía"),
-  field("Grupo", ""),
+  field("Grupo", "______________________________"),
   field("Docente", "______________________________"),
   field("Semestre", "2027-1"),
   new Paragraph({ spacing: { before: 900 }, children: [] }),
@@ -575,7 +575,7 @@ add(
 const doc = new Document({
   creator: "Equipo ABCO",
   title: "Documentación del sistema ABCO",
-  description: "Virología y Criptografía ·  · UPIICSA–IPN",
+  description: "Virología y Criptografía · UPIICSA–IPN",
   features: { updateFields: true },
   styles: {
     default: { document: { run: { font: L.FONT, size: 21 } } },
@@ -593,7 +593,7 @@ const doc = new Document({
     properties: { page: { size: { width: 12240, height: 15840 }, margin: { top: 1440, bottom: 1440, left: 1440, right: 1440 } }, titlePage: true },
     headers: {
       default: new Header({ children: [new Paragraph({ alignment: AlignmentType.RIGHT, border: { bottom: { style: BorderStyle.SINGLE, size: 4, color: "DDDBEE", space: 4 } },
-        children: [new TextRun({ text: "ABCO · Virología y Criptografía · ", size: 16, color: "777777" })] })] }),
+        children: [new TextRun({ text: "ABCO · Virología y Criptografía", size: 16, color: "777777" })] })] }),
       first: new Header({ children: [new Paragraph({ children: [] })] }),
     },
     footers: {

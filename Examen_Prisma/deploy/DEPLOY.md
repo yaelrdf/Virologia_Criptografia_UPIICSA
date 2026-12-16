@@ -40,14 +40,14 @@ Esta opción permite publicar el servicio con HTTPS y protección DDoS/WAF de Cl
    - **Service**: `HTTP`
    - **URL**: `prisma:8080`
 3. Copia el token del túnel.
-4. Crea tu archivo `.env` a partir de `.env.example`:
+4. Crea tu archivo `deploy/.env` a partir de `deploy/.env.example` (Compose lo lee junto a `deploy/compose.yml`; el repositorio lo ignora):
    ```bash
-   cp deploy/.env.example .env
+   cp deploy/.env.example deploy/.env
    # Llena JWT_KEY, ADMIN_PASSWORD y TUNNEL_TOKEN
    ```
 5. Inicia los contenedores:
    ```bash
-   docker compose up -d --build
+   docker compose -f deploy/compose.yml up -d --build
    ```
 
 ### Seguridad en redes de Docker implementada

@@ -64,4 +64,4 @@ En la segunda iteración el sistema se ajustó a su propósito:
 - Documentación de Microsoft .NET: `System.Security.Cryptography` (AesGcm, ECDiffieHellman, ECDsa, HKDF, Rfc2898DeriveBytes) y ASP.NET Core SignalR.
 - MDN Web Docs: Web Crypto API, Geolocation API, DeviceMotionEvent, Screen Wake Lock API, Network Information API.
 - Android Developers: Foreground services, `TelephonyManager`, `ConnectivityManager`/`WifiInfo`, Android Keystore.
-- Material del curso «Virología y Criptografía», UPIICSA-IPN, grupo .
+- Material del curso «Virología y Criptografía», UPIICSA-IPN.

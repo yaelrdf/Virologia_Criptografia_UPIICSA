@@ -58,6 +58,8 @@ Cloudflare termina el TLS, así que el túnel apunta al **HTTP** del contenedor 
 
   Si se usa un `compose.yml` propio, ponlo como `Server__PublicUrl: "${PUBLIC_URL}"` y `Https__Enabled: "false"`.
 
+  `deploy/compose.yml` ya viene así: usa una imagen construida antes (`docker build -f deploy/Dockerfile -t signaltrace:latest .`) y lee `deploy/.env`. Créalo a partir de la plantilla con `cp deploy/.env.example deploy/.env` y cambia `ADMIN_PASSWORD` y `PUBLIC_URL`. Después: `docker compose -f deploy/compose.yml up -d`.
+
 Con `Server__PublicUrl`, el QR apunta a ese dominio y **no fija el certificado autofirmado**: la app Android valida el certificado de Cloudflare de forma normal. Aunque falte esa variable, el servidor detecta `X-Forwarded-Proto: https` y tampoco fija el certificado. MQTT (1883) no pasa por un túnel HTTP.
 
 Si la app muestra «TLS certificate does not match the pinned one», es que se vinculó con un QR que fijó el certificado local. Genera un QR nuevo en el dashboard y vuelve a escanearlo: la app reemplaza la URL y quita la fijación anterior.
